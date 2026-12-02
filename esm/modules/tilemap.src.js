@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highmaps JS v13.1.1-modified (2026-12-01)
+ * @license Highmaps JS v13.1.1-modified (2026-12-02)
  * @module highcharts/modules/tilemap
  * @requires highcharts
  * @requires highcharts/modules/map

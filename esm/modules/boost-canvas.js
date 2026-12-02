@@ -1,5 +1,5 @@
 let t,e;/**
- * Highcharts JS v13.1.1-modified (2026-12-01)
+ * Highcharts JS v13.1.1-modified (2026-12-02)
  * @module highcharts/modules/boost-canvas
  * @requires highcharts
  *

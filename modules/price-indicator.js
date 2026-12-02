@@ -1,5 +1,5 @@
 !/**
- * Highstock JS v13.1.1-modified (2026-12-01)
+ * Highstock JS v13.1.1-modified (2026-12-02)
  * @module highcharts/modules/price-indicator
  * @requires highcharts
  * @requires highcharts/modules/stock
