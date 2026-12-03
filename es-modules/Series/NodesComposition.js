@@ -125,9 +125,10 @@ var NodesComposition;
      * @internal
      */
     function destroy() {
-        // Nodes must also be destroyed (#8682, #9300)
-        this.data = []
-            .concat(this.points || [], this.nodes);
+        // Nodes must also be destroyed (#8682, #9300). `Series.destroy`
+        // destroys `series.points`.
+        this.points = []
+            .concat(this.points || [], this.nodes || []);
         return Series.prototype.destroy.apply(this, arguments);
     }
     NodesComposition.destroy = destroy;

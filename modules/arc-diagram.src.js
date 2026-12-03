@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-02)
+ * @license Highcharts JS v13.1.1-modified (2026-12-03)
  * @module modules/arc-diagram
  * @requires highcharts/modules/sankey
  *
@@ -277,9 +277,10 @@ var NodesComposition;
      * @internal
      */
     function destroy() {
-        // Nodes must also be destroyed (#8682, #9300)
-        this.data = []
-            .concat(this.points || [], this.nodes);
+        // Nodes must also be destroyed (#8682, #9300). `Series.destroy`
+        // destroys `series.points`.
+        this.points = []
+            .concat(this.points || [], this.nodes || []);
         return highcharts_Series_commonjs_highcharts_Series_commonjs2_highcharts_Series_root_Highcharts_Series_default().prototype.destroy.apply(this, arguments);
     }
     NodesComposition.destroy = destroy;
