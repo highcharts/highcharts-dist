@@ -1,5 +1,5 @@
 let e;/**
- * Highcharts JS v13.1.1-modified (2026-12-03)
+ * Highcharts JS v13.1.1-modified (2026-12-04)
  * @module highcharts/modules/mouse-wheel-zoom
  * @requires highcharts
  *

@@ -1,5 +1,5 @@
 !/**
- * Highcharts Gantt JS v13.1.1-modified (2026-12-03)
+ * Highcharts Gantt JS v13.1.1-modified (2026-12-04)
  * @module highcharts/modules/current-date-indicator
  * @requires highcharts
  *
