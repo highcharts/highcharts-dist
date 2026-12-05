@@ -1,5 +1,5 @@
 !/**
- * Highcharts JS v13.1.1-modified (2026-12-04)
+ * Highcharts JS v13.1.1-modified (2026-12-05)
  * Treegraph chart series type
  * @module highcharts/modules/treegraph
  * @requires highcharts
