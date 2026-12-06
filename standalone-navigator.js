@@ -1,5 +1,5 @@
 !/**
- * Highcharts JS v13.1.1-modified (2026-12-05)
+ * Highcharts JS v13.1.1-modified (2026-12-06)
  * @module highcharts/standalone-navigator
  *
  * Standalone Navigator for Highcharts.
