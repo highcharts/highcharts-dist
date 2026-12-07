@@ -1,5 +1,5 @@
 !/**
- * Highcharts JS v13.1.1-modified (2026-12-06)
+ * Highcharts JS v13.1.1-modified (2026-12-07)
  * @module highcharts/themes/high-contrast-light
  * @requires highcharts
  *
