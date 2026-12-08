@@ -1,5 +1,5 @@
 /**
- * Highmaps JS v13.1.1-modified (2026-12-07)
+ * Highmaps JS v13.1.1-modified (2026-12-08)
  * @module highcharts/modules/heatmap
  * @requires highcharts
  *

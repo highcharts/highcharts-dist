@@ -7695,6 +7695,10 @@ export interface ChartParallelAxesTitleOptions {
     /**
      * (Highcharts) The pixel distance between the axis labels and the title.
      * Positive values are outside the axis line, negative are inside.
+     *
+     * The distance is measured to the baseline of the title text. With a
+     * non-default rotation, the letters face the labels and can overlap them
+     * unless the margin grows by about the font size.
      */
     margin?: number;
     /**
@@ -104841,7 +104845,11 @@ export interface NavigatorXAxisTitleOptions {
     align?: AxisTitleAlignValue;
     /**
      * (Highstock, Gantt) The pixel distance between the axis labels or line and
-     * the title. Defaults to 0 for horizontal axes, 10 for vertical
+     * the title. Defaults to 5 for horizontal axes, 10 for vertical.
+     *
+     * The distance is measured to the baseline of the title text. With a
+     * non-default rotation, the letters face the labels and can overlap them
+     * unless the margin grows by about the font size.
      */
     margin?: number;
     /**
@@ -106225,6 +106233,10 @@ export interface NavigatorYAxisTitleOptions {
     /**
      * (Highstock, Gantt) The pixel distance between the axis labels and the
      * title. Positive values are outside the axis line, negative are inside.
+     *
+     * The distance is measured to the baseline of the title text. With a
+     * non-default rotation, the letters face the labels and can overlap them
+     * unless the margin grows by about the font size.
      */
     margin?: number;
     /**
@@ -122364,8 +122376,12 @@ export interface XAxisTitleOptions {
     enabled?: boolean;
     /**
      * (Highcharts, Highstock, Highmaps, Gantt) The pixel distance between the
-     * axis labels or line and the title. Defaults to 0 for horizontal axes, 10
-     * for vertical
+     * axis labels or line and the title. Defaults to 5 for horizontal axes, 10
+     * for vertical.
+     *
+     * The distance is measured to the baseline of the title text. With a
+     * non-default rotation, the letters face the labels and can overlap them
+     * unless the margin grows by about the font size.
      */
     margin?: number;
     /**
@@ -124571,6 +124587,10 @@ export interface YAxisTitleOptions {
      * (Highcharts, Highstock, Highmaps, Gantt) The pixel distance between the
      * axis labels and the title. Positive values are outside the axis line,
      * negative are inside.
+     *
+     * The distance is measured to the baseline of the title text. With a
+     * non-default rotation, the letters face the labels and can overlap them
+     * unless the margin grows by about the font size.
      */
     margin?: number;
     /**
@@ -125904,7 +125924,11 @@ export interface ZAxisTitleOptions {
     enabled?: boolean;
     /**
      * (Highcharts) The pixel distance between the axis labels or line and the
-     * title. Defaults to 0 for horizontal axes, 10 for vertical
+     * title. Defaults to 5 for horizontal axes, 10 for vertical.
+     *
+     * The distance is measured to the baseline of the title text. With a
+     * non-default rotation, the letters face the labels and can overlap them
+     * unless the margin grows by about the font size.
      */
     margin?: number;
     /**
@@ -126808,9 +126832,9 @@ export class Chart {
      */
     subtitle: SubtitleObject;
     /**
-     * The `Time` object associated with the chart. Since v6.0.5, time settings
-     * can be applied individually for each chart. If no individual settings
-     * apply, the `Time` object is shared by all instances.
+     * The `Time` object associated with the chart. Time settings can be applied
+     * individually for each chart. Time rendering also depends on lang
+     * settings, particularly the `locale`.
      */
     time: Time;
     /**

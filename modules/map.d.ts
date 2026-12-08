@@ -355,6 +355,12 @@ declare module "../highcharts" {
         /**
          * Set the view to given center and zoom values.
          *
+         * Listen with `Highcharts.addEvent(mapView, 'afterSetView', handler)`
+         * to respond to view changes. The event fires synchronously after the
+         * view is updated and before the optional chart redraw, including when
+         * `redraw` is `false`. It also fires when built-in map navigation calls
+         * `setView`.
+         *
          * @param center
          *        The center point
          *

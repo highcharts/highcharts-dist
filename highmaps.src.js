@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts Maps v13.1.1-modified (2026-12-07)
+ * @license Highcharts Maps v13.1.1-modified (2026-12-08)
  * @module highcharts/highmaps
  *
  * (c) 2011-2026 Highsoft AS
@@ -18167,7 +18167,12 @@ var AxisDefaults;
              */
             /**
              * The pixel distance between the axis labels or line and the title.
-             * Defaults to 0 for horizontal axes, 10 for vertical
+             * Defaults to 5 for horizontal axes, 10 for vertical.
+             *
+             * The distance is measured to the baseline of the title text. With
+             * a non-default [rotation](#xAxis.title.rotation), the letters face
+             * the labels and can overlap them unless the margin grows by about
+             * the font size.
              *
              * @sample {highcharts} highcharts/xaxis/title-margin/
              *         Y axis title margin of 60
@@ -19066,11 +19071,16 @@ var AxisDefaults;
          * The pixel distance between the axis labels and the title.
          * Positive values are outside the axis line, negative are inside.
          *
+         * The distance is measured to the baseline of the title text. With
+         * a non-default [rotation](#yAxis.title.rotation), the letters face
+         * the labels and can overlap them unless the margin grows by about
+         * the font size.
+         *
          * @sample {highcharts} highcharts/xaxis/title-margin/
          *         Y axis title margin of 60
          *
          * @type      {number}
-         * @default   40
+         * @default   10
          * @apioption yAxis.title.margin
          */
         /**
@@ -38874,10 +38884,9 @@ class Chart {
             this.locale = options.lang.locale ??
                 this.renderTo.closest('[lang]')?.lang;
             /**
-             * The `Time` object associated with the chart. Since v6.0.5,
-             * time settings can be applied individually for each chart. If
-             * no individual settings apply, the `Time` object is shared by
-             * all instances.
+             * The `Time` object associated with the chart. Time settings can be
+             * applied individually for each chart. Time rendering also depends
+             * on lang settings, particularly the `locale`.
              *
              * @name Highcharts.Chart#time
              * @type {Highcharts.Time}
@@ -39579,6 +39588,13 @@ class Chart {
      * @function Highcharts.Chart#getContainerBox
      */
     getContainerBox() {
+        // No need for expensive calculations if width and height are explicitly
+        // set in options. Noticeable performance improvement for the sparkline
+        // demo.
+        const { width, height } = this.options.chart;
+        if (isNumber(width) && width && isNumber(height) && height) {
+            return { width, height };
+        }
         // Temporarily hide support divs from a11y and others, #21888
         const nonContainers = [].map.call(this.renderTo.children, (child) => {
             if (child !== this.container) {
@@ -39734,9 +39750,8 @@ class Chart {
         // If the container doesn't have an offsetWidth, it has or is a child of
         // a node that has display:none. We need to temporarily move it out to a
         // visible state to determine the size, else the legend and tooltips
-        // won't render properly. The skipClone option is used in sparklines as
-        // a micro optimization, saving about 1-2 ms each chart.
-        if (!optionsChart.skipClone && !renderTo.offsetWidth) {
+        // won't render properly.
+        if (!renderTo.offsetWidth) {
             chart.temporaryDisplay();
         }
         // Get the width and height
@@ -49667,7 +49682,7 @@ var Responsive;
 ;// ./code/es-modules/masters/highcharts.src.js
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-07)
+ * @license Highcharts JS v13.1.1-modified (2026-12-08)
  * @module highcharts/highcharts
  *
  * (c) 2009-2026 Highsoft AS
@@ -51472,7 +51487,7 @@ extend(ColorAxis.prototype, Color_ColorAxisBase);
 /* unused harmony import specifier */ var Highcharts;
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-07)
+ * @license Highcharts JS v13.1.1-modified (2026-12-08)
  * @module highcharts/modules/color-axis
  * @requires highcharts
  *
@@ -56164,6 +56179,12 @@ class MapView {
     }
     /**
      * Set the view to given center and zoom values.
+     *
+     * Listen with `Highcharts.addEvent(mapView, 'afterSetView', handler)` to
+     * respond to view changes. The event fires synchronously after the view is
+     * updated and before the optional chart redraw, including when `redraw`
+     * is `false`. It also fires when built-in map navigation calls `setView`.
+     *
      * @function Highcharts.MapView#setView
      * @param {Highcharts.LonLatArray|undefined} center
      *        The center point
@@ -56176,6 +56197,8 @@ class MapView {
      *
      * @sample maps/mapview/setview
      *        Set the view programmatically
+     * @sample maps/mapview/after-set-view
+     *        Pause and interrupt a camera animation with afterSetView
      */
     setView(center, zoom, redraw = true, animation) {
         if (center) {
@@ -61494,7 +61517,7 @@ Series_SeriesRegistry.registerSeriesType('heatmap', HeatmapSeries);
 /* unused harmony import specifier */ var map_src_Highcharts;
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highmaps JS v13.1.1-modified (2026-12-07)
+ * @license Highmaps JS v13.1.1-modified (2026-12-08)
  * @module highcharts/modules/map
  * @requires highcharts
  *

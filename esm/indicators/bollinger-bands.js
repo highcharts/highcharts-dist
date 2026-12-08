@@ -1,5 +1,5 @@
 /**
- * Highstock JS v13.1.1-modified (2026-12-07)
+ * Highstock JS v13.1.1-modified (2026-12-08)
  * @module highcharts/indicators/bollinger-bands
  * @requires highcharts
  * @requires highcharts/modules/stock
