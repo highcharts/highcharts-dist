@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highstock JS v13.1.1-modified (2026-12-08)
+ * @license Highstock JS v13.1.1-modified (2026-12-09)
  * @module highcharts/indicators/psar
  * @requires highcharts
  * @requires highcharts/modules/stock

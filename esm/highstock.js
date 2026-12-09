@@ -1,5 +1,5 @@
 /**
- * Highcharts Stock v13.1.1-modified (2026-12-08)
+ * Highcharts Stock v13.1.1-modified (2026-12-09)
  * @module highcharts/highstock
  *
  * (c) 2009-2026 Highsoft AS

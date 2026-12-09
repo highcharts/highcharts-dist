@@ -1,5 +1,5 @@
 let t;/**
- * Highstock JS v13.1.1-modified (2026-12-08)
+ * Highstock JS v13.1.1-modified (2026-12-09)
  * @module highcharts/modules/datagrouping
  * @requires highcharts
  *
