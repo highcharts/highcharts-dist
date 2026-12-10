@@ -1,5 +1,5 @@
 let t,e;/**
- * Highcharts JS v13.1.1-modified (2026-12-09)
+ * Highcharts JS v13.1.1-modified (2026-12-10)
  * @module highcharts/modules/pattern-fill
  * @requires highcharts
  *

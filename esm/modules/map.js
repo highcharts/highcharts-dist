@@ -1,5 +1,5 @@
 let t;/**
- * Highmaps JS v13.1.1-modified (2026-12-09)
+ * Highmaps JS v13.1.1-modified (2026-12-10)
  * @module highcharts/modules/map
  * @requires highcharts
  *

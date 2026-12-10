@@ -352,7 +352,7 @@ DataConverter.defaultOptions = {
 /**
  * Registry as a record object with converter names and their class.
  */
-DataConverter.types = {};
+DataConverter.types = Object.create(null);
 /* *
  *
  *  Default Export

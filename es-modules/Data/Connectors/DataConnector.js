@@ -372,7 +372,7 @@ class DataConnector {
 /**
  * Registry as a record object with connector names and their class.
  */
-DataConnector.types = {};
+DataConnector.types = Object.create(null);
 /* *
  *
  *  Default Export

@@ -1,5 +1,5 @@
 let t,e,i,s;/**
- * Highcharts Gantt JS v13.1.1-modified (2026-12-09)
+ * Highcharts Gantt JS v13.1.1-modified (2026-12-10)
  * @module highcharts/modules/gantt
  * @requires highcharts
  *

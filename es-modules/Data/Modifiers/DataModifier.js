@@ -172,7 +172,7 @@ class DataModifier {
  * Registry as a record object with modifier names and their class
  * constructor.
  */
-DataModifier.types = {};
+DataModifier.types = Object.create(null);
 /* *
  *
  *  Default Export

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-09)
+ * @license Highcharts JS v13.1.1-modified (2026-12-10)
  * @module highcharts/modules/variable-pie
  * @requires highcharts
  *

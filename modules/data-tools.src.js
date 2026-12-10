@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-09)
+ * @license Highcharts JS v13.1.1-modified (2026-12-10)
  * @module highcharts/modules/data-tools
  * @requires highcharts
  *
@@ -268,7 +268,7 @@ class DataModifier {
  * Registry as a record object with modifier names and their class
  * constructor.
  */
-DataModifier.types = {};
+DataModifier.types = Object.create(null);
 /* *
  *
  *  Default Export
@@ -2207,7 +2207,7 @@ class DataConnector {
 /**
  * Registry as a record object with connector names and their class.
  */
-DataConnector.types = {};
+DataConnector.types = Object.create(null);
 /* *
  *
  *  Default Export
@@ -2777,7 +2777,7 @@ DataConverter.defaultOptions = {
 /**
  * Registry as a record object with converter names and their class.
  */
-DataConverter.types = {};
+DataConverter.types = Object.create(null);
 /* *
  *
  *  Default Export

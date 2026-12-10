@@ -1,5 +1,5 @@
 !/**
- * Highstock JS v13.1.1-modified (2026-12-09)
+ * Highstock JS v13.1.1-modified (2026-12-10)
  * @module highcharts/modules/pointandfigure
  * @requires highcharts
  * @requires highcharts/modules/stock
