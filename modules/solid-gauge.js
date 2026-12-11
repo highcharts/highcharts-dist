@@ -1,5 +1,5 @@
 !/**
- * Highcharts JS v13.1.1-modified (2026-12-10)
+ * Highcharts JS v13.1.1-modified (2026-12-11)
  * @module highcharts/modules/solid-gauge
  * @requires highcharts
  * @requires highcharts/highcharts-more

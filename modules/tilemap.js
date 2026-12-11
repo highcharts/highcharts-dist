@@ -1,5 +1,5 @@
 !/**
- * Highmaps JS v13.1.1-modified (2026-12-10)
+ * Highmaps JS v13.1.1-modified (2026-12-11)
  * @module highcharts/modules/tilemap
  * @requires highcharts
  * @requires highcharts/modules/map

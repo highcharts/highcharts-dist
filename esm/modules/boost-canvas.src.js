@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-10)
+ * @license Highcharts JS v13.1.1-modified (2026-12-11)
  * @module highcharts/modules/boost-canvas
  * @requires highcharts
  *
@@ -3503,7 +3503,7 @@ function getPoint(series, boostPoint) {
     point.distX = boostPoint.distX;
     point.plotX = boostPoint.plotX;
     point.plotY = boostPoint.plotY;
-    /// point.index = dataIndex;
+    point.index = pointIndex;
     point.percentage = boostPoint.percentage;
     point.isInside = series.isPointInside(point);
     if (pointColor) {

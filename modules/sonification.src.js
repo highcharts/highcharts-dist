@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-10)
+ * @license Highcharts JS v13.1.1-modified (2026-12-11)
  * @module highcharts/modules/sonification
  * @requires highcharts
  *
@@ -5387,7 +5387,14 @@ class Sonification {
                     if (this.audioContext &&
                         this.audioContext.state === 'suspended') {
                         // eslint-disable-next-line @typescript-eslint/no-floating-promises
-                        this.audioContext.resume().then(whenReady);
+                        this.audioContext.resume().then(whenReady, (error) => {
+                            // Closing the context rejects a pending resume.
+                            if (this.audioContext ||
+                                !(error instanceof DOMException) ||
+                                error.name !== 'InvalidStateError') {
+                                throw error;
+                            }
+                        });
                     }
                     else {
                         whenReady();

@@ -1,5 +1,5 @@
 !/**
- * Highstock JS v13.1.1-modified (2026-12-10)
+ * Highstock JS v13.1.1-modified (2026-12-11)
  * @module highcharts/modules/drag-panes
  * @requires highcharts
  * @requires highcharts/modules/stock
