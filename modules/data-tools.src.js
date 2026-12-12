@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-11)
+ * @license Highcharts JS v13.1.1-modified (2026-12-12)
  * @module highcharts/modules/data-tools
  * @requires highcharts
  *
@@ -2800,6 +2800,7 @@ DataConverter.types = Object.create(null);
  *
  * */
 
+
 /* *
  *
  *  Class
@@ -2824,11 +2825,20 @@ class DataCursor {
      *  Constructor
      *
      * */
-    constructor(stateMap = Object.create(null)) {
+    constructor(stateMap = {}) {
         this.emittingRegister = [];
-        // Table IDs are used as keys, so keep the maps prototype-less.
+        // Table IDs and states are used as keys, so keep all maps
+        // prototype-less, also when a map is given, for example from JSON.
         this.listenerMap = Object.create(null);
-        this.stateMap = stateMap;
+        this.stateMap = Object.create(null);
+        // Copy own keys plainly. `extend` would skip `__proto__` and
+        // `constructor`, which are safe keys on prototype-less maps.
+        (0,highcharts_commonjs_highcharts_commonjs2_highcharts_root_Highcharts_.objectEach)(stateMap, (states, tableId) => {
+            const copy = this.stateMap[tableId] = Object.create(null);
+            (0,highcharts_commonjs_highcharts_commonjs2_highcharts_root_Highcharts_.objectEach)(states, (cursors, state) => {
+                copy[state] = cursors;
+            });
+        });
     }
     /* *
      *
@@ -2863,7 +2873,7 @@ class DataCursor {
      */
     addListener(tableId, state, listener) {
         const listenerMap = this.listenerMap[tableId] = (this.listenerMap[tableId] ||
-            {});
+            Object.create(null));
         const listeners = listenerMap[state] = (listenerMap[state] ||
             []);
         listeners.push(listener);
@@ -2924,7 +2934,7 @@ class DataCursor {
         const tableId = table.id, state = cursor.state, listeners = (this.listenerMap[tableId] &&
             this.listenerMap[tableId][state]);
         if (listeners) {
-            const stateMap = this.stateMap[tableId] = (this.stateMap[tableId] ?? {});
+            const stateMap = this.stateMap[tableId] = (this.stateMap[tableId] ?? Object.create(null));
             const cursors = stateMap[cursor.state] || [];
             if (lasting) {
                 if (!cursors.length) {

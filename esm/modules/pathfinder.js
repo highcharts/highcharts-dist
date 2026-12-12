@@ -1,5 +1,5 @@
 let t;/**
- * Highcharts Gantt JS v13.1.1-modified (2026-12-11)
+ * Highcharts Gantt JS v13.1.1-modified (2026-12-12)
  * @module highcharts/modules/pathfinder
  * @requires highcharts
  *

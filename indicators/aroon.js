@@ -1,5 +1,5 @@
 !/**
- * Highstock JS v13.1.1-modified (2026-12-11)
+ * Highstock JS v13.1.1-modified (2026-12-12)
  * @module highcharts/indicators/aroon
  * @requires highcharts
  * @requires highcharts/modules/stock

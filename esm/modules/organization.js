@@ -1,5 +1,5 @@
 /**
- * Highcharts JS v13.1.1-modified (2026-12-11)
+ * Highcharts JS v13.1.1-modified (2026-12-12)
  * Organization chart series type
  * @module highcharts/modules/organization
  * @requires highcharts

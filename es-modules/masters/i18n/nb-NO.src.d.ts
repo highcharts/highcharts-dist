@@ -1,5 +1,5 @@
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-11)
+ * @license Highcharts JS v13.1.1-modified (2026-12-12)
  * @module highcharts/i18n/nb-NO
  * @requires highcharts
  *
