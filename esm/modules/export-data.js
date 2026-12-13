@@ -1,5 +1,5 @@
 /**
- * Highcharts JS v13.1.1-modified (2026-12-12)
+ * Highcharts JS v13.1.1-modified (2026-12-13)
  * @module highcharts/modules/export-data
  * @requires highcharts
  * @requires highcharts/modules/exporting
