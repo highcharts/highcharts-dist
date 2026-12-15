@@ -1,5 +1,5 @@
 /**
- * Highcharts Maps v13.1.1-modified (2026-12-14)
+ * Highcharts Maps v13.1.1-modified (2026-12-15)
  * @module highcharts/highmaps
  *
  * (c) 2011-2026 Highsoft AS
