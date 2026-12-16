@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-15)
+ * @license Highcharts JS v13.1.1-modified (2026-12-16)
  * @module highcharts/modules/data-tools
  * @requires highcharts
  *
@@ -8656,15 +8656,16 @@ class FilterModifier extends Modifiers_DataModifier {
         }
         const { ignoreCase } = condition;
         const str = (val) => {
-            const s = '' + val;
+            const s = '' + (val ?? '');
             return (ignoreCase ?? true) ? s.toLowerCase() : s;
         };
+        const strValue = str(value);
         switch (op) {
             case 'contains':
-                return (row) => str(row[col]).includes(str(value));
+                return (row) => str(row[col]).includes(strValue);
             case 'startsWith':
             case 'endsWith':
-                return (row) => str(row[col])[op](str(value));
+                return (row) => str(row[col])[op](strValue);
         }
         return () => false;
     }

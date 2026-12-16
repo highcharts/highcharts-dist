@@ -82,15 +82,16 @@ class FilterModifier extends DataModifier {
         }
         const { ignoreCase } = condition;
         const str = (val) => {
-            const s = '' + val;
+            const s = '' + (val ?? '');
             return (ignoreCase ?? true) ? s.toLowerCase() : s;
         };
+        const strValue = str(value);
         switch (op) {
             case 'contains':
-                return (row) => str(row[col]).includes(str(value));
+                return (row) => str(row[col]).includes(strValue);
             case 'startsWith':
             case 'endsWith':
-                return (row) => str(row[col])[op](str(value));
+                return (row) => str(row[col])[op](strValue);
         }
         return () => false;
     }
