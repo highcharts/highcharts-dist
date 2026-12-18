@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts Gantt JS v13.1.1-modified (2026-12-17)
+ * @license Highcharts Gantt JS v13.1.1-modified (2026-12-18)
  * @module highcharts/modules/gantt
  * @requires highcharts
  *
@@ -979,16 +979,32 @@ class GanttChart extends (highcharts_Chart_commonjs_highcharts_Chart_commonjs2_h
      * @param {Highcharts.Options} options
      *        The chart options structure.
      *
-     * @param {Highcharts.ChartCallbackFunction|true} [callback]
+     * @param {Highcharts.ChartCallbackFunction} [callback]
      *        Function to run when the chart has loaded and all external
      *        images are loaded. Defining a
      *        [chart.events.load](https://api.highcharts.com/highcharts/chart.events.load)
-     *        handler is equivalent. Set to `true` to return a promise that
-     *        resolves when the chart is ready.
+     *        handler is equivalent.
      *
      * @return {Highcharts.GanttChart}
      *         Returns the Chart object.
-     */
+     */ /**
+    * Factory function for Gantt charts that returns a promise.
+    *
+    * @function Highcharts.ganttChart
+    *
+    * @param {string|Highcharts.HTMLDOMElement} renderTo
+    *        The DOM element to render to, or its id.
+    *
+    * @param {Highcharts.Options} options
+    *        The chart options structure.
+    *
+    * @param {true} callback
+    *        Set to `true` to return a promise that resolves when the chart
+    *        has loaded and all external images are loaded.
+    *
+    * @return {Promise<Highcharts.GanttChart>}
+    *         Returns a promise that resolves with the Chart object.
+    */
     function ganttChart(a, b, c) {
         const chart = new GanttChart(a, b, c);
         return chart.promise || chart;
@@ -9854,7 +9870,7 @@ Pathfinder.prototype.algorithms = PathfinderAlgorithms;
 /* unused harmony import specifier */ var Highcharts;
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts Gantt JS v13.1.1-modified (2026-12-17)
+ * @license Highcharts Gantt JS v13.1.1-modified (2026-12-18)
  * @module highcharts/modules/pathfinder
  * @requires highcharts
  *
@@ -9987,7 +10003,7 @@ function chartAdjustHeight() {
 /* unused harmony import specifier */ var static_scale_src_Highcharts;
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts Gantt JS v13.1.1-modified (2026-12-17)
+ * @license Highcharts Gantt JS v13.1.1-modified (2026-12-18)
  * @module highcharts/modules/static-scale
  * @requires highcharts
  *
@@ -10836,7 +10852,7 @@ highcharts_SeriesRegistry_commonjs_highcharts_SeriesRegistry_commonjs2_highchart
 /* unused harmony import specifier */ var xrange_src_Highcharts;
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-17)
+ * @license Highcharts JS v13.1.1-modified (2026-12-18)
  * @module highcharts/modules/xrange
  * @requires highcharts
  *

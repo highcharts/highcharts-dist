@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts Maps v13.1.1-modified (2026-12-17)
+ * @license Highcharts Maps v13.1.1-modified (2026-12-18)
  * @module highcharts/highmaps
  *
  * (c) 2011-2026 Highsoft AS
@@ -38736,16 +38736,32 @@ class Chart {
      * @param {Highcharts.Options} options
      * The chart options structure.
      *
-     * @param {Highcharts.ChartCallbackFunction|true} [callback]
+     * @param {Highcharts.ChartCallbackFunction} [callback]
      * Function to run when the chart has loaded and all external images are
      * loaded. Defining a
      * [chart.events.load](https://api.highcharts.com/highcharts/chart.events.load)
-     * handler is equivalent. Set to `true` to return a promise that resolves
-     * when the chart is ready.
+     * handler is equivalent.
      *
      * @return {Highcharts.Chart}
      * Returns the Chart object.
-     */
+     */ /**
+    * Factory function for basic charts that returns a promise.
+    *
+    * @function Highcharts.chart
+    *
+    * @param {string|Highcharts.HTMLDOMElement} [renderTo]
+    * The DOM element to render to, or its id.
+    *
+    * @param {Highcharts.Options} options
+    * The chart options structure.
+    *
+    * @param {true} callback
+    * Set to `true` to return a promise that resolves when the chart has
+    * loaded and all external images are loaded.
+    *
+    * @return {Promise<Highcharts.Chart>}
+    * Returns a promise that resolves with the Chart object.
+    */
     static chart(a, b, c) {
         const chart = new Chart(a, b, c);
         return chart.promise ?? chart;
@@ -49682,7 +49698,7 @@ var Responsive;
 ;// ./code/es-modules/masters/highcharts.src.js
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-17)
+ * @license Highcharts JS v13.1.1-modified (2026-12-18)
  * @module highcharts/highcharts
  *
  * (c) 2009-2026 Highsoft AS
@@ -51487,7 +51503,7 @@ extend(ColorAxis.prototype, Color_ColorAxisBase);
 /* unused harmony import specifier */ var Highcharts;
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-17)
+ * @license Highcharts JS v13.1.1-modified (2026-12-18)
  * @module highcharts/modules/color-axis
  * @requires highcharts
  *
@@ -52578,7 +52594,28 @@ class MapChart extends Chart_Chart {
      *
      * @return {Highcharts.MapChart}
      * The chart object.
-     */
+     */ /**
+    * The factory function for creating new map charts that returns a
+    * promise.
+    *
+    * @requires modules/map
+    *
+    * @function Highcharts.mapChart
+    *
+    * @param {string|Highcharts.HTMLDOMElement} [renderTo]
+    *        The DOM element to render to, or its id.
+    *
+    * @param {Highcharts.Options} options
+    *        The chart options structure as described in the
+    *        [options reference](https://api.highcharts.com/highmaps).
+    *
+    * @param {true} callback
+    *        Set to `true` to return a promise that resolves when the chart
+    *        has loaded and all external images are loaded.
+    *
+    * @return {Promise<Highcharts.MapChart>}
+    * A promise that resolves with the chart object.
+    */
     function mapChart(a, b, c) {
         const chart = new MapChart(a, b, c);
         return chart.promise ?? chart;
@@ -61517,7 +61554,7 @@ Series_SeriesRegistry.registerSeriesType('heatmap', HeatmapSeries);
 /* unused harmony import specifier */ var map_src_Highcharts;
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highmaps JS v13.1.1-modified (2026-12-17)
+ * @license Highmaps JS v13.1.1-modified (2026-12-18)
  * @module highcharts/modules/map
  * @requires highcharts
  *

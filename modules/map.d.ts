@@ -484,6 +484,19 @@ declare module "../highcharts" {
      */
     function mapChart(options: Options, callback?: ChartCallbackFunction): MapChart;
     /**
+     * The factory function for creating new map charts that returns a promise.
+     *
+     * @param options
+     *        The chart options structure as described in the options reference.
+     *
+     * @param callback
+     *        Set to `true` to return a promise that resolves when the chart has
+     *        loaded and all external images are loaded.
+     *
+     * @return A promise that resolves with the chart object.
+     */
+    function mapChart(options: Options, callback: true): Promise<MapChart>;
+    /**
      * The factory function for creating new map charts. Creates a new MapChart
      * object with different default options than the basic Chart.
      *
@@ -502,6 +515,22 @@ declare module "../highcharts" {
      * @return The chart object.
      */
     function mapChart(renderTo: (string|HTMLDOMElement), options: Options, callback?: ChartCallbackFunction): MapChart;
+    /**
+     * The factory function for creating new map charts that returns a promise.
+     *
+     * @param renderTo
+     *        The DOM element to render to, or its id.
+     *
+     * @param options
+     *        The chart options structure as described in the options reference.
+     *
+     * @param callback
+     *        Set to `true` to return a promise that resolves when the chart has
+     *        loaded and all external images are loaded.
+     *
+     * @return A promise that resolves with the chart object.
+     */
+    function mapChart(renderTo: (string|HTMLDOMElement), options: Options, callback: true): Promise<MapChart>;
     /**
      * Utility for reading SVG paths directly.
      *

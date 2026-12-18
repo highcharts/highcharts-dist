@@ -625,7 +625,25 @@ addEvent(Chart, 'update', function (e) {
      *
      * @return {Highcharts.StockChart}
      *         The chart object.
-     */
+     */ /**
+    * Factory function for creating new stock charts that returns a promise.
+    *
+    * @function Highcharts.stockChart
+    *
+    * @param {string|Highcharts.HTMLDOMElement} [renderTo]
+    *        The DOM element to render to, or its id.
+    *
+    * @param {Highcharts.Options} options
+    *        The chart options structure as described in the
+    *        [options reference](https://api.highcharts.com/highstock).
+    *
+    * @param {true} callback
+    *        Set to `true` to return a promise that resolves when the chart
+    *        has loaded and all external images are loaded.
+    *
+    * @return {Promise<Highcharts.StockChart>}
+    *         A promise that resolves with the chart object.
+    */
     function stockChart(a, b, c) {
         const chart = new StockChart(a, b, c);
         return chart.promise ?? chart;

@@ -605,12 +605,23 @@ declare module "./highcharts" {
      * @param callback
      *        Function to run when the chart has loaded and all external images
      *        are loaded. Defining a chart.events.load handler is equivalent.
-     *        Set to `true` to return a promise that resolves when the chart is
-     *        ready.
      *
      * @return Returns the Chart object.
      */
-    function chart(options: Options, callback?: (true|ChartCallbackFunction)): Chart;
+    function chart(options: Options, callback?: ChartCallbackFunction): Chart;
+    /**
+     * Factory function for basic charts that returns a promise.
+     *
+     * @param options
+     *        The chart options structure.
+     *
+     * @param callback
+     *        Set to `true` to return a promise that resolves when the chart has
+     *        loaded and all external images are loaded.
+     *
+     * @return Returns a promise that resolves with the Chart object.
+     */
+    function chart(options: Options, callback: true): Promise<Chart>;
     /**
      * Factory function for basic charts.
      *
@@ -623,12 +634,26 @@ declare module "./highcharts" {
      * @param callback
      *        Function to run when the chart has loaded and all external images
      *        are loaded. Defining a chart.events.load handler is equivalent.
-     *        Set to `true` to return a promise that resolves when the chart is
-     *        ready.
      *
      * @return Returns the Chart object.
      */
-    function chart(renderTo: (string|HTMLDOMElement), options: Options, callback?: (true|ChartCallbackFunction)): Chart;
+    function chart(renderTo: (string|HTMLDOMElement), options: Options, callback?: ChartCallbackFunction): Chart;
+    /**
+     * Factory function for basic charts that returns a promise.
+     *
+     * @param renderTo
+     *        The DOM element to render to, or its id.
+     *
+     * @param options
+     *        The chart options structure.
+     *
+     * @param callback
+     *        Set to `true` to return a promise that resolves when the chart has
+     *        loaded and all external images are loaded.
+     *
+     * @return Returns a promise that resolves with the Chart object.
+     */
+    function chart(renderTo: (string|HTMLDOMElement), options: Options, callback: true): Promise<Chart>;
     /**
      * Creates a color instance out of a color string.
      *

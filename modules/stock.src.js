@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highstock JS v13.1.1-modified (2026-12-17)
+ * @license Highstock JS v13.1.1-modified (2026-12-18)
  * @module highcharts/modules/stock
  * @requires highcharts
  *
@@ -9966,7 +9966,25 @@ class StockChart extends (highcharts_Chart_commonjs_highcharts_Chart_commonjs2_h
      *
      * @return {Highcharts.StockChart}
      *         The chart object.
-     */
+     */ /**
+    * Factory function for creating new stock charts that returns a promise.
+    *
+    * @function Highcharts.stockChart
+    *
+    * @param {string|Highcharts.HTMLDOMElement} [renderTo]
+    *        The DOM element to render to, or its id.
+    *
+    * @param {Highcharts.Options} options
+    *        The chart options structure as described in the
+    *        [options reference](https://api.highcharts.com/highstock).
+    *
+    * @param {true} callback
+    *        Set to `true` to return a promise that resolves when the chart
+    *        has loaded and all external images are loaded.
+    *
+    * @return {Promise<Highcharts.StockChart>}
+    *         A promise that resolves with the chart object.
+    */
     function stockChart(a, b, c) {
         const chart = new StockChart(a, b, c);
         return chart.promise ?? chart;
@@ -13020,7 +13038,7 @@ var BrokenAxis;
 /* unused harmony import specifier */ var Highcharts;
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-17)
+ * @license Highcharts JS v13.1.1-modified (2026-12-18)
  * @module highcharts/modules/broken-axis
  * @requires highcharts
  *
@@ -14668,7 +14686,7 @@ const DataGroupingComposition = {
 /* unused harmony import specifier */ var datagrouping_src_Highcharts;
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highstock JS v13.1.1-modified (2026-12-17)
+ * @license Highstock JS v13.1.1-modified (2026-12-18)
  * @module highcharts/modules/datagrouping
  * @requires highcharts
  *
@@ -15029,7 +15047,7 @@ const MouseWheelZoomComposition = {
 /* unused harmony import specifier */ var mouse_wheel_zoom_src_Highcharts;
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-17)
+ * @license Highcharts JS v13.1.1-modified (2026-12-18)
  * @module highcharts/modules/mouse-wheel-zoom
  * @requires highcharts
  *

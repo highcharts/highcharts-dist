@@ -1,5 +1,5 @@
 !/**
- * Highcharts JS v13.1.1-modified (2026-12-17)
+ * Highcharts JS v13.1.1-modified (2026-12-18)
  * @module highcharts/modules/geoheatmap
  * @requires highcharts
  * @requires highcharts/modules/map
