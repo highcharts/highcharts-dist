@@ -1,5 +1,5 @@
 !/**
- * Highcharts JS v13.1.1-modified (2026-12-18)
+ * Highcharts JS v13.1.1-modified (2026-12-19)
  * @module highcharts/modules/windbarb
  * @requires highcharts
  * @requires highcharts/modules/datagrouping

@@ -1,5 +1,5 @@
 /**
- * Highstock JS v13.1.1-modified (2026-12-18)
+ * Highstock JS v13.1.1-modified (2026-12-19)
  * @module highcharts/indicators/ao
  * @requires highcharts
  * @requires highcharts/modules/stock
