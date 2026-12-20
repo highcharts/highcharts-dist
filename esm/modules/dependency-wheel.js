@@ -1,5 +1,5 @@
 /**
- * Highcharts JS v13.1.1-modified (2026-12-19)
+ * Highcharts JS v13.1.1-modified (2026-12-20)
  * @module highcharts/modules/dependency-wheel
  * @requires highcharts
  * @requires highcharts/modules/sankey

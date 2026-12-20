@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-19)
+ * @license Highcharts JS v13.1.1-modified (2026-12-20)
  * @module highcharts/modules/pareto
  * @requires highcharts
  *
