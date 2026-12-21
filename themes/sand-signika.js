@@ -1,5 +1,5 @@
 !/**
- * Highcharts JS v13.1.1-modified (2026-12-20)
+ * Highcharts JS v13.1.1-modified (2026-12-21)
  * @module highcharts/themes/sand-signika
  * @requires highcharts
  *
