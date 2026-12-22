@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-21)
+ * @license Highcharts JS v13.1.1-modified (2026-12-22)
  * @module highcharts/modules/data-tools
  * @requires highcharts
  *
@@ -125,7 +125,7 @@ class DataModifier {
      * the `DataModifier.options` property and the `DataModifier.modifyTable`
      * method to modify the table.
      *
-     * @private
+     * @internal
      *
      * @param {string} key
      * Registry key of the modifier class.
@@ -2459,7 +2459,7 @@ class DataConverter {
     /**
      * Adds a converter class to the registry.
      *
-     * @private
+     * @internal
      *
      * @param {string} key
      * Registry key of the converter class.
@@ -2585,7 +2585,7 @@ class DataConverter {
      *  - Check if a shortened year format is used (e.g. 1/1/99)
      *  - If no guess can be made, the user must be prompted
      * data is the data to deduce a format based on
-     * @private
+     * @internal
      *
      * @param {string[]} data
      * Data to check the format.
@@ -8202,7 +8202,7 @@ class MathModifier extends Modifiers_DataModifier {
     /**
      * Process a column by replacing formula strings with calculated values.
      *
-     * @private
+     * @internal
      *
      * @param {Highcharts.DataTable} table
      * Table to extract column from and use as reference.
@@ -8243,7 +8243,7 @@ class MathModifier extends Modifiers_DataModifier {
      * Process a column by replacing cell values with calculated values from a
      * given formula.
      *
-     * @private
+     * @internal
      *
      * @param {Highcharts.Formula} formula
      * Formula to use for processing.
@@ -8287,7 +8287,7 @@ class MathModifier extends Modifiers_DataModifier {
  * */
 /**
  * Default options of MathModifier.
- * @private
+ * @internal
  */
 MathModifier.defaultOptions = {
     type: 'Math',
@@ -8476,7 +8476,7 @@ class SortModifier extends Modifiers_DataModifier {
     /**
      * Returns index and row for sort reference.
      *
-     * @private
+     * @internal
      *
      * @param {Highcharts.DataTable} table
      * Table with rows to reference.

@@ -68,7 +68,7 @@ class MathModifier extends DataModifier {
     /**
      * Process a column by replacing formula strings with calculated values.
      *
-     * @private
+     * @internal
      *
      * @param {Highcharts.DataTable} table
      * Table to extract column from and use as reference.
@@ -109,7 +109,7 @@ class MathModifier extends DataModifier {
      * Process a column by replacing cell values with calculated values from a
      * given formula.
      *
-     * @private
+     * @internal
      *
      * @param {Highcharts.Formula} formula
      * Formula to use for processing.
@@ -153,7 +153,7 @@ class MathModifier extends DataModifier {
  * */
 /**
  * Default options of MathModifier.
- * @private
+ * @internal
  */
 MathModifier.defaultOptions = {
     type: 'Math',

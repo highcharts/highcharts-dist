@@ -74,7 +74,7 @@ class SortModifier extends DataModifier {
     /**
      * Returns index and row for sort reference.
      *
-     * @private
+     * @internal
      *
      * @param {Highcharts.DataTable} table
      * Table with rows to reference.

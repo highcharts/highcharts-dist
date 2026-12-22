@@ -1,5 +1,5 @@
 let e;/**
- * Highcharts Gantt JS v13.1.1-modified (2026-12-21)
+ * Highcharts Gantt JS v13.1.1-modified (2026-12-22)
  * @module highcharts/modules/treegrid
  * @requires highcharts
  *
