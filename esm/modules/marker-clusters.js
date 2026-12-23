@@ -1,5 +1,5 @@
 let t;/**
- * Highcharts JS v13.1.1-modified (2026-12-22)
+ * Highcharts JS v13.1.1-modified (2026-12-23)
  * @module highcharts/modules/marker-clusters
  * @requires highcharts
  *

@@ -518,8 +518,6 @@ class Series {
         const typeOptions = e.plotOptions[this.type] ||
             merge(defaultOptions.plotOptions[this.type]), // #24254
         userPlotOptions = (userOptions.plotOptions || {}), userPlotOptionsSeries = userPlotOptions.series || {}, defaultPlotOptionsType = (defaultOptions.plotOptions[this.type] || {}), userPlotOptionsType = userPlotOptions[this.type] || {};
-        // Merge in multiple data label options from the plot option. (#21928)
-        typeOptions.dataLabels = this.mergeArrays(defaultPlotOptionsType.dataLabels, typeOptions.dataLabels);
         // Use copy to prevent undetected changes (#9762)
         this.userOptions = e.userOptions;
         const options = merge(typeOptions, plotOptions.series, 
@@ -530,6 +528,14 @@ class Series {
         { negativeColor, negativeFillColor, zoneAxis = 'y', zones } = options, 
         // #20440, create deep copy of zones options
         zonesCopy = (zones || []).map((z) => ({ ...z }));
+        // Data labels may be arrays, which `merge` replaces instead of merging
+        // (#21928)
+        options.dataLabels = [
+            typeOptions.dataLabels,
+            plotOptions.series?.dataLabels,
+            userPlotOptionsType.dataLabels,
+            seriesUserOptions.dataLabels
+        ].reduce(this.mergeArrays, defaultPlotOptionsType.dataLabels);
         // The tooltip options are merged between global and series specific
         // options. Importance in ascending order:
         // globals: (1)tooltip, (2)plotOptions.series,

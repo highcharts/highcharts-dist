@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-22)
+ * @license Highcharts JS v13.1.1-modified (2026-12-23)
  * @module highcharts/standalone-navigator
  *
  * Standalone Navigator for Highcharts.
@@ -1868,6 +1868,7 @@ const palette = {
      * automatically switch between light and dark mode based on the user's
      * system preferences, or whether the `.highcharts-light` or
      * `.highcharts-dark` class is applied to a parent of the container.
+     * The parent may be outside the chart's shadow root.
      *
      * When `inherit` is set, the chart will inherit the color scheme from the
      * closest parent element with a defined color scheme, or default to `light`
@@ -7017,6 +7018,9 @@ function setOptions(options) {
         defaultTime.update({
             locale: options.lang.locale
         });
+    }
+    if (options.palette) {
+        Core_Globals.isDirtyPalette = true;
     }
     if (options.lang?.chartTitle) {
         defaultOptions.title = {
@@ -12321,38 +12325,31 @@ const defaultDarkOverrideColors = [
 /* *
  * Build the text content for the style tag
  */
-const getStyles = (specifier, cssVars) => {
-    const reduceToCSS = (
-    // For browsers that don't support color-scheme and light-dark, we need
-    // to first set the CSS variables as the light scheme.
-    supportsColorScheme) => {
-        let css = '';
-        objectEach(cssVars.light, (value, key) => {
-            css += supportsColorScheme && value !== cssVars.dark[key] ?
-                `  ${key}: light-dark(${value}, ${cssVars.dark[key]});\n` :
-                `  ${key}: ${value};\n`;
-        });
-        return css;
-    };
-    const legacy = reduceToCSS(), lightDark = reduceToCSS(true);
-    const css = `${specifier || ':root'} {
+const getStyles = (specifier, { light, dark }) => {
+    let legacy = '', lightDark = '';
+    objectEach(light, (value, key) => {
+        const declaration = `  ${key}: ${value};\n`;
+        legacy += declaration;
+        lightDark += value === dark[key] ? declaration :
+            `  ${key}: light-dark(${value}, ${dark[key]});\n`;
+    });
+    return `${specifier} {
 ${legacy}
 }
 @supports (color: light-dark(#fff, #000)) {
-  ${specifier || ':root'} {
+  ${specifier} {
 ${lightDark}
   }
 }
 .highcharts-container {
-  color-scheme: light dark;
+  color-scheme: var(--highcharts-color-scheme, light dark);
 }
-.highcharts-light .highcharts-container {
-  color-scheme: light;
+.highcharts-light {
+  --highcharts-color-scheme: light;
 }
-.highcharts-dark .highcharts-container {
-  color-scheme: dark;
+.highcharts-dark {
+  --highcharts-color-scheme: dark;
 }`;
-    return css;
 };
 /* *
  *
@@ -12395,62 +12392,81 @@ class Palette {
      *        Palette options
      */
     injectCSS(options) {
-        const { cssVars, renderer } = this, hasSpecificPalette = Object.keys(diffObjects(options, this.defaultOptions)).length > 0, colorCount = Math.max(options.colors?.length || 0, defaultColors.length);
-        let colorScheme = 'light';
-        const addKebab = (color, key) => {
-            if (isString(color)) {
-                // Kebab-case the key. Sequences of numbers should be kept
-                // but with a preceding dash.
-                key = key
-                    .replace(/([0-9]+)/g, '-$1')
-                    .replace(/[A-Z]/g, (match) => `-${match.toLowerCase()}`);
-                cssVars[colorScheme][`--highcharts-${key}`] = color;
+        const { renderer, defaultOptions } = this, { ownerDocument } = renderer.box, { head } = ownerDocument, defsElement = renderer.defs.element, optionsDiff = diffObjects(options, defaultOptions);
+        // Color scheme alone isn't considered a specific palette change, since
+        // it just taps into the global palette CSS.
+        delete optionsDiff.colorScheme;
+        const hasSpecificPalette = Object.keys(optionsDiff).length > 0 ||
+            // Shadow root requires the palette to be attached to the defs
+            'host' in defsElement.getRootNode();
+        for (const parent of [head, defsElement]) {
+            const isGlobal = parent === head, separateDefaults = isGlobal && hasSpecificPalette;
+            let style = parent.querySelector('style.highcharts-palette');
+            if (isGlobal && Core_Globals.isDirtyPalette) {
+                style?.remove();
+                style = null;
+                Core_Globals.isDirtyPalette = false;
             }
-        };
-        for (const cScheme of ['light', 'dark']) {
-            const paletteColors = options[cScheme] || {}, interpolated = {}, neutralColor = new Color_Color(paletteColors?.neutralColor || ''), backgroundColor = new Color_Color(paletteColors?.backgroundColor || ''), highlightColor = new Color_Color(paletteColors?.highlightColor || '');
-            colorScheme = cScheme;
-            // Interpolate keys
-            [3, 5, 10, 20, 40, 60, 80, 100].forEach((fraction) => {
-                interpolated[`neutralColor${fraction}`] = backgroundColor
-                    .tweenTo(neutralColor, fraction / 100);
-                interpolated[`highlightColor${fraction}`] = backgroundColor
-                    .tweenTo(highlightColor, fraction / 100);
-            });
-            // Extended data colors per scheme
-            for (let i = 0; i < colorCount; i++) {
-                const color = 
-                // 1. priority to scheme-specific colors
-                paletteColors?.colors?.[i] ||
-                    // 2. then fall back to palette-level colors
-                    options.colors?.[i] ||
-                    // 3. then fall back to dark default colors
-                    (cScheme === 'dark' ? defaultDarkOverrideColors : [])?.[i] ||
-                    // 4. finally, use default colors
-                    defaultColors[i];
-                addKebab(color || '#888a', `color${i}`);
+            if (!isGlobal && !hasSpecificPalette) {
+                style?.remove();
+                continue;
             }
-            // The rest are stored as named properties
-            objectEach(paletteColors, addKebab);
-            objectEach(interpolated, addKebab);
-            // Default to the light scheme, the dark scheme doesn't define
-            // all colors.
-            if (cScheme === 'light') {
-                extend(cssVars.dark, cssVars.light);
+            if (separateDefaults && style) {
+                continue;
             }
+            const paletteOptions = isGlobal ? defaultOptions : options, cssVars = separateDefaults ?
+                { light: {}, dark: {} } : this.cssVars, colorCount = Math.max(paletteOptions.colors?.length || 0, defaultColors.length);
+            let colorScheme = 'light';
+            const addKebab = (color, key) => {
+                if (isString(color)) {
+                    // Kebab-case the key. Sequences of numbers should be kept
+                    // but with a preceding dash.
+                    key = key.replace(/[A-Z]|\d+/g, (match) => `-${match.toLowerCase()}`);
+                    cssVars[colorScheme][`--highcharts-${key}`] = color;
+                }
+            };
+            for (const cScheme of ['light', 'dark']) {
+                const paletteColors = paletteOptions[cScheme] || {}, neutralColor = new Color_Color(paletteColors.neutralColor || ''), backgroundColor = new Color_Color(paletteColors.backgroundColor || ''), highlightColor = new Color_Color(paletteColors.highlightColor || '');
+                colorScheme = cScheme;
+                // Extended data colors per scheme
+                for (let i = 0; i < colorCount; i++) {
+                    const color = 
+                    // 1. priority to scheme-specific colors
+                    paletteColors.colors?.[i] ||
+                        // 2. then fall back to palette-level colors
+                        paletteOptions.colors?.[i] ||
+                        // 3. then fall back to dark default colors
+                        (cScheme === 'dark' && defaultDarkOverrideColors[i]) ||
+                        // 4. finally, use default colors
+                        defaultColors[i];
+                    addKebab(color || '#888a', `color${i}`);
+                }
+                // The rest are stored as named properties
+                objectEach(paletteColors, addKebab);
+                for (const fraction of [3, 5, 10, 20, 40, 60, 80, 100]) {
+                    addKebab(backgroundColor.tweenTo(neutralColor, fraction / 100), `neutralColor${fraction}`);
+                    addKebab(backgroundColor.tweenTo(highlightColor, fraction / 100), `highlightColor${fraction}`);
+                }
+                // Default to the light scheme, the dark scheme doesn't define
+                // all colors.
+                if (cScheme === 'light') {
+                    extend(cssVars.dark, cssVars.light);
+                }
+            }
+            if (isGlobal && style) {
+                continue;
+            }
+            if (!style) {
+                style = ownerDocument.createElement('style');
+                style.nonce = 'highcharts';
+                style.className = 'highcharts-palette';
+                // Add it as the first element of the parent so that users can
+                // override it with their own styles if needed.
+                parent.prepend(style);
+            }
+            style.textContent = getStyles(isGlobal ? ':root' :
+                `*[data-highcharts-chart="${renderer.chartIndex}"]`, cssVars);
         }
-        // Add a style tag to the chart renderer box
-        const defs = renderer.defs.element, specifier = hasSpecificPalette ?
-            `*[data-highcharts-chart="${renderer.chartIndex}"]` :
-            '', style = defs
-            .querySelector('style.highcharts-palette') ||
-            renderer.box.ownerDocument.createElement('style');
-        if (!style.parentNode) {
-            style.nonce = 'highcharts';
-            style.className = 'highcharts-palette';
-            defs.appendChild(style);
-        }
-        style.textContent = getStyles(specifier, cssVars);
     }
     /**
      * Update the palette with new options. May be called directly as
@@ -33603,8 +33619,6 @@ class Series {
         const typeOptions = e.plotOptions[this.type] ||
             merge(defaultOptions.plotOptions[this.type]), // #24254
         userPlotOptions = (userOptions.plotOptions || {}), userPlotOptionsSeries = userPlotOptions.series || {}, defaultPlotOptionsType = (defaultOptions.plotOptions[this.type] || {}), userPlotOptionsType = userPlotOptions[this.type] || {};
-        // Merge in multiple data label options from the plot option. (#21928)
-        typeOptions.dataLabels = this.mergeArrays(defaultPlotOptionsType.dataLabels, typeOptions.dataLabels);
         // Use copy to prevent undetected changes (#9762)
         this.userOptions = e.userOptions;
         const options = merge(typeOptions, plotOptions.series, 
@@ -33615,6 +33629,14 @@ class Series {
         { negativeColor, negativeFillColor, zoneAxis = 'y', zones } = options, 
         // #20440, create deep copy of zones options
         zonesCopy = (zones || []).map((z) => ({ ...z }));
+        // Data labels may be arrays, which `merge` replaces instead of merging
+        // (#21928)
+        options.dataLabels = [
+            typeOptions.dataLabels,
+            plotOptions.series?.dataLabels,
+            userPlotOptionsType.dataLabels,
+            seriesUserOptions.dataLabels
+        ].reduce(this.mergeArrays, defaultPlotOptionsType.dataLabels);
         // The tooltip options are merged between global and series specific
         // options. Importance in ascending order:
         // globals: (1)tooltip, (2)plotOptions.series,
@@ -45580,7 +45602,7 @@ var DataLabel;
      * @internal
      */
     function hasDataLabels() {
-        return mergedDataLabelOptions(this)
+        return splat(this.options.dataLabels || {})
             .some((o) => o?.enabled);
     }
     /**
@@ -45866,7 +45888,7 @@ var DataLabel;
         points = points || this.points;
         const series = this, chart = series.chart, seriesOptions = series.options, renderer = chart.renderer, { backgroundColor, plotBackgroundColor } = chart.options.chart, contrastColor = renderer.getContrast((isString(plotBackgroundColor) && plotBackgroundColor) ||
             (isString(backgroundColor) && backgroundColor) ||
-            'var(--highcharts-background-color)'), groupByIndex = [], seriesDlOptions = mergedDataLabelOptions(series);
+            'var(--highcharts-background-color)'), groupByIndex = [], seriesDlOptions = splat(seriesOptions.dataLabels || {});
         // Resolve the animation
         const { animation, defer } = seriesDlOptions[0], animationConfig = defer ?
             getDeferredAnimation(chart, animation, series) :
@@ -46146,14 +46168,6 @@ var DataLabel;
             }
         }
         return res;
-    }
-    /**
-     * Merge plotOptions and series options for dataLabels.
-     * @internal
-     */
-    function mergedDataLabelOptions(series) {
-        const plotOptions = series.chart.options.plotOptions;
-        return splat(mergeArrays(mergeArrays(plotOptions?.series?.dataLabels, plotOptions?.[series.type]?.dataLabels), series.options.dataLabels));
     }
 })(DataLabel || (DataLabel = {}));
 /* *
@@ -49700,7 +49714,7 @@ var Responsive;
 ;// ./code/es-modules/masters/highcharts.src.js
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-22)
+ * @license Highcharts JS v13.1.1-modified (2026-12-23)
  * @module highcharts/highcharts
  *
  * (c) 2009-2026 Highsoft AS
@@ -53975,7 +53989,7 @@ class Navigator {
 /* unused harmony import specifier */ var Highcharts;
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-22)
+ * @license Highcharts JS v13.1.1-modified (2026-12-23)
  * @module highcharts/modules/navigator
  * @requires highcharts
  *

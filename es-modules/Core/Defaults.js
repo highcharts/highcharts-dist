@@ -1858,6 +1858,9 @@ export function setOptions(options) {
             locale: options.lang.locale
         });
     }
+    if (options.palette) {
+        H.isDirtyPalette = true;
+    }
     if (options.lang?.chartTitle) {
         defaultOptions.title = {
             ...defaultOptions.title,

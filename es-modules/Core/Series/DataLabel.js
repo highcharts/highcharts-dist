@@ -38,7 +38,7 @@ var DataLabel;
      * @internal
      */
     function hasDataLabels() {
-        return mergedDataLabelOptions(this)
+        return splat(this.options.dataLabels || {})
             .some((o) => o?.enabled);
     }
     /**
@@ -324,7 +324,7 @@ var DataLabel;
         points = points || this.points;
         const series = this, chart = series.chart, seriesOptions = series.options, renderer = chart.renderer, { backgroundColor, plotBackgroundColor } = chart.options.chart, contrastColor = renderer.getContrast((isString(plotBackgroundColor) && plotBackgroundColor) ||
             (isString(backgroundColor) && backgroundColor) ||
-            'var(--highcharts-background-color)'), groupByIndex = [], seriesDlOptions = mergedDataLabelOptions(series);
+            'var(--highcharts-background-color)'), groupByIndex = [], seriesDlOptions = splat(seriesOptions.dataLabels || {});
         // Resolve the animation
         const { animation, defer } = seriesDlOptions[0], animationConfig = defer ?
             getDeferredAnimation(chart, animation, series) :
@@ -604,14 +604,6 @@ var DataLabel;
             }
         }
         return res;
-    }
-    /**
-     * Merge plotOptions and series options for dataLabels.
-     * @internal
-     */
-    function mergedDataLabelOptions(series) {
-        const plotOptions = series.chart.options.plotOptions;
-        return splat(mergeArrays(mergeArrays(plotOptions?.series?.dataLabels, plotOptions?.[series.type]?.dataLabels), series.options.dataLabels));
     }
 })(DataLabel || (DataLabel = {}));
 /* *
