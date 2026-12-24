@@ -1,5 +1,5 @@
 /**
- * Highcharts JS v13.1.1-modified (2026-12-23)
+ * Highcharts JS v13.1.1-modified (2026-12-24)
  * @module modules/arc-diagram
  * @requires highcharts/modules/sankey
  *

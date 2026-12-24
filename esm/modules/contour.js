@@ -1,5 +1,5 @@
 /**
- * Highmaps JS v13.1.1-modified (2026-12-23)
+ * Highmaps JS v13.1.1-modified (2026-12-24)
  * @module highcharts/modules/contour
  * @requires highcharts
  * @requires highcharts/modules/coloraxis
