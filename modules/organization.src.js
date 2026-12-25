@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-24)
+ * @license Highcharts JS v13.1.1-modified (2026-12-25)
  * Organization chart series type
  * @module highcharts/modules/organization
  * @requires highcharts

@@ -1,5 +1,5 @@
 !/**
- * Highstock JS v13.1.1-modified (2026-12-24)
+ * Highstock JS v13.1.1-modified (2026-12-25)
  * @module highcharts/indicators/stochastic
  * @requires highcharts
  * @requires highcharts/modules/stock
