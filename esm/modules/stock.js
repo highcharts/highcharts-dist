@@ -1,5 +1,5 @@
 let t,e;/**
- * Highstock JS v13.1.1-modified (2026-12-25)
+ * Highstock JS v13.1.1-modified (2026-12-26)
  * @module highcharts/modules/stock
  * @requires highcharts
  *

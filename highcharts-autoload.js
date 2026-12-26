@@ -1,5 +1,5 @@
 !/**
- * Highcharts JS v13.1.1-modified (2026-12-25)
+ * Highcharts JS v13.1.1-modified (2026-12-26)
  * @module highcharts/highcharts-autoload
  *
  * (c) 2009-2024 Torstein Honsi
