@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-26)
+ * @license Highcharts JS v13.1.1-modified (2026-12-27)
  * Treegraph chart series type
  * @module highcharts/modules/treegraph
  * @requires highcharts
