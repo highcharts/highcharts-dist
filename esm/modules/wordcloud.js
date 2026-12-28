@@ -1,5 +1,5 @@
 /**
- * Highcharts JS v13.1.1-modified (2026-12-27)
+ * Highcharts JS v13.1.1-modified (2026-12-28)
  * @module highcharts/modules/wordcloud
  * @requires highcharts
  *
