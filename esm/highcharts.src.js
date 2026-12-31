@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Highcharts
 /**
- * @license Highcharts JS v13.1.1-modified (2026-12-30)
+ * @license Highcharts JS v13.1.1-modified (2026-12-31)
  * @module highcharts/highcharts
  *
  * (c) 2009-2026 Highsoft AS

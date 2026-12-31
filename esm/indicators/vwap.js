@@ -1,5 +1,5 @@
 /**
- * Highstock JS v13.1.1-modified (2026-12-30)
+ * Highstock JS v13.1.1-modified (2026-12-31)
  * @module highcharts/indicators/vwap
  * @requires highcharts
  * @requires highcharts/modules/stock

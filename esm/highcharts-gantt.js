@@ -1,5 +1,5 @@
 /**
- * Highcharts Gantt JS v13.1.1-modified (2026-12-30)
+ * Highcharts Gantt JS v13.1.1-modified (2026-12-31)
  * @module highcharts/highcharts-gantt
  *
  * (c) 2017-2026 Highsoft AS
