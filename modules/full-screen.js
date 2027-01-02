@@ -1,5 +1,5 @@
 !/**
- * Highstock JS v13.1.1-modified (2027-01-01)
+ * Highstock JS v13.1.1-modified (2027-01-02)
  * @module highcharts/modules/full-screen
  * @requires highcharts
  *

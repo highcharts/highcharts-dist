@@ -1,5 +1,5 @@
 /**
- * Highcharts Stock JS v13.1.1-modified (2027-01-01)
+ * Highcharts Stock JS v13.1.1-modified (2027-01-02)
  * @module highcharts/indicators/klinger
  * @requires highcharts
  * @requires highcharts/modules/stock
